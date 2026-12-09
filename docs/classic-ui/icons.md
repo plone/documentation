@@ -132,21 +132,44 @@ Inline icons can be styled via CSS.
 
 ### Get an inline icon (tag) in JavaScript
 
+[Mockup](https://github.com/plone/mockup) provides the `resolveIcon` function in [`src/core/utils.js`](https://github.com/plone/mockup/blob/master/src/core/utils.js).
+Use this function in the JavaScript code of your add-on, instead of requesting the icon resolver yourself.
+
+`resolveIcon` takes the icon's name without the `plone.icon.` prefix.
+It is an asynchronous function.
+It returns the SVG markup of the icon as a string, or an empty string if it can't find the icon.
+
 ```js
-const baseUrl = $("body").attr("data-portal-url");
-let icon = null;
-if(baseUrl){
-    const url = baseUrl + "/@@iconresolver";
-    if (url) {
-        const resp = await fetch(`${url}/${name}`);
-        icon = await resp.text();
-    }
+import utils from "@plone/mockup/src/core/utils";
+
+const icon = await utils.resolveIcon("alarm");
+if (icon) {
+    document.querySelector(".my-button").insertAdjacentHTML("afterbegin", icon);
 }
 ```
 
-[Mockup](https://github.com/plone/mockup) provides an `resolveIcon` function, defined in `core/utils.js`
-This function resolves icons the same way.
-It also has a fallback for demo and testing.
+`resolveIcon` does the following.
+
+-   It reads the URL of the site from the `data-portal-url` attribute of the `body` tag, and requests the icon from `@@iconresolver`.
+-   It caches the icons, so that each icon is requested only once per page.
+-   It falls back to Mockup's own icon map if the icon resolver isn't available, such as in the Mockup demo and in tests.
+
+```{seealso}
+{ref}`classic-ui-module-federation-in-mockup-label` describes how to create a JavaScript bundle for your add-on that can import from Mockup.
+```
+
+If your code doesn't use Mockup, you can request the icon from the icon resolver yourself.
+
+```js
+const baseUrl = document.body.dataset.portalUrl;
+let icon = "";
+if (baseUrl) {
+    const response = await fetch(`${baseUrl}/@@iconresolver/alarm`);
+    if (response.ok) {
+        icon = await response.text();
+    }
+}
+```
 
 
 (classic-ui-icons-iconresolver-fallback-label)=
