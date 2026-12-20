@@ -80,14 +80,17 @@ Example:
 
 ## Icon resolver
 
-The icon resolver takes an icon's name without the `plone.icon.` prefix, such as `plone-copy` or `align-center`, and resolves it to the URL of an actual icon.
+The icon resolver takes an icon's name without the `plone.icon.` prefix, such as `plone-copy` or `align-center`.
+It resolves the name to the URL of an actual icon.
 
 ```
 http://localhost:8080/Plone/@@iconresolver/plone-copy
 http://localhost:8080/Plone/@@iconresolver/align-center
 ```
 
-The icon resolver can be used to get an icon's URL or an inline icon (or tag) via a Python expression as shown in the sections {ref}`classic-ui-icons-icon-resolver-get-icon-url-label` and {ref}`classic-ui-icons-icon-resolver-get-icon-tag-label`.
+Use the icon resolver to get an icon's URL or an inline icon (or tag).
+The sections {ref}`classic-ui-icons-icon-resolver-get-icon-url-label` and {ref}`classic-ui-icons-icon-resolver-get-icon-tag-label` show how to do this via a Python expression.
+The section {ref}`classic-ui-icons-icon-resolver-get-icon-tag-javascript-label` shows how to do this in JavaScript.
 
 
 (classic-ui-icons-icon-resolver-get-icon-url-label)=
@@ -130,23 +133,51 @@ Inline icons can be styled via CSS.
 ```
 
 
+(classic-ui-icons-icon-resolver-get-icon-tag-javascript-label)=
+
 ### Get an inline icon (tag) in JavaScript
 
+[Mockup](https://github.com/plone/mockup) provides the `resolveIcon` function in [`src/core/utils.js`](https://github.com/plone/mockup/blob/master/src/core/utils.js).
+Use this function in the JavaScript code of your add-on.
+
+Pass the icon's name without the `plone.icon.` prefix.
+`resolveIcon` is an asynchronous function.
+It returns the SVG markup of the icon as a string.
+It returns an empty string when it can't find the icon.
+
 ```js
-const baseUrl = $("body").attr("data-portal-url");
-let icon = null;
-if(baseUrl){
-    const url = baseUrl + "/@@iconresolver";
-    if (url) {
-        const resp = await fetch(`${url}/${name}`);
-        icon = await resp.text();
-    }
+import utils from "@plone/mockup/src/core/utils";
+
+const icon = await utils.resolveIcon("alarm");
+if (icon) {
+    document.querySelector(".my-button").insertAdjacentHTML("afterbegin", icon);
 }
 ```
 
-[Mockup](https://github.com/plone/mockup) provides an `iconResolver` function, defined in `core/utils.js`
-This function resolves icons the same way.
-It also has a fallback for demo and testing.
+`resolveIcon` does the following.
+
+-   It reads the URL of the site from the `data-portal-url` attribute of the `body` tag.
+-   It requests the icon from `@@iconresolver` at that URL.
+-   It caches the icon and requests it only once per page.
+-   It falls back to Mockup's own icon map when the icon resolver isn't available.
+    This is the case in the Mockup demo and in tests.
+
+```{seealso}
+{ref}`classic-ui-module-federation-in-mockup-label` describes how to create a JavaScript bundle for your add-on that can import from Mockup.
+```
+
+Without Mockup, request the icon from the icon resolver yourself.
+
+```js
+const baseUrl = document.body.dataset.portalUrl;
+let icon = "";
+if (baseUrl) {
+    const response = await fetch(`${baseUrl}/@@iconresolver/alarm`);
+    if (response.ok) {
+        icon = await response.text();
+    }
+}
+```
 
 
 (classic-ui-icons-iconresolver-fallback-label)=
