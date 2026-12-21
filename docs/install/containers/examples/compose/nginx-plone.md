@@ -11,7 +11,7 @@ myst:
 
 This example is a simple setup with one backend and data being persisted in a Docker volume.
 
-{term}`nginx` in this example is used as a [reverse proxy](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/).
+{term}`nginx` in this example is used as a [reverse proxy](https://docs.f5.com/nginx/admin-guide/web-server/reverse-proxy/).
 
 
 ## Setup
