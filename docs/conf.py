@@ -84,6 +84,8 @@ linkcheck_allowed_redirects = {
     # r"https://chrome\.google\.com/webstore/detail/.*": r"https://consent\.google\.com/.*",
     # Weblate now temporarily redirects to stop bots and AI
     r"https://hosted\.weblate\.org/.*": r"https://hosted\.weblate\.org/\.within\.website/\?redir=/.*",
+    # Vimeo temporarily redirects its home page to a landing page
+    r"https://vimeo\.com/": r"https://vimeo\.com/watch-home.*",
 }
 linkcheck_ignore = [
     # Ignore local and example URLs
