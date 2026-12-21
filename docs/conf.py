@@ -84,6 +84,8 @@ linkcheck_allowed_redirects = {
     # r"https://chrome\.google\.com/webstore/detail/.*": r"https://consent\.google\.com/.*",
     # Weblate now temporarily redirects to stop bots and AI
     r"https://hosted\.weblate\.org/.*": r"https://hosted\.weblate\.org/\.within\.website/\?redir=/.*",
+    # Vimeo temporarily redirects its home page to a landing page
+    r"https://vimeo\.com/": r"https://vimeo\.com/watch-home.*",
 }
 linkcheck_ignore = [
     # Ignore local and example URLs
@@ -98,9 +100,11 @@ linkcheck_ignore = [
     r"https://github.com/orgs/plone/teams/",
     r"https://github.com/plone/documentation/issues/new",
     r"https://javascript.plainenglish.io/you-dont-need-lodash-how-i-gave-up-lodash-693c8b96a07c",
+    r"https://jenkins.plone.org",
     # Ignore pages that are rate limited or otherwise blocked
     r"https://codesandbox.io/",  #volto
     r"https://docutils.sourceforge.io/",
+    r"https://ecma-international.org/",  # times out from GitHub runners
     r"https://flaviocopes.com",  # volto
     r"https://hosted.weblate.org/",
     r"https://medium.com",
@@ -109,6 +113,8 @@ linkcheck_ignore = [
     r"https://web.archive.org/",
     r"https://www.gnu.org",
     r"https://www.merriam-webster.com/",
+    r"https://www.dlr.de/",  # volto, times out from GitHub runners
+    r"https://www12.senado.leg.br/",  # times out from GitHub runners
     r"https://www.npmjs.com",  #volto
     # Bad TLS certificate
     r"https://pastanaga.io",  # See https://github.com/plone/volto/issues/8399
@@ -121,6 +127,9 @@ linkcheck_ignore = [
     r"https://browsersl.ist/#",  # volto
     # fluke where Sphinx MyST linkify extension interprets this as a URL
     r"http://z3c.pt",
+    r"http://README.md",
+    # site no longer online, mentioned in the Volto release notes
+    r"http://www.comune.modena.it",
 ]
 linkcheck_report_timeouts_as_broken = True
 linkcheck_retries = 1

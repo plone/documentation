@@ -31,7 +31,7 @@ There are several ways to store data used by applications that run in Docker con
 
 We encourage users of the `Plone` images to familiarize themselves with the options available.
 
-[The Docker documentation](https://docs.docker.com/get-started/docker-concepts/running-containers/persisting-container-data/) is a good starting point for understanding the different storage options and variations.
+[The Docker documentation](https://docs.docker.com/learn/content/keep-data-with-volumes-and-bind-mounts/) is a good starting point for understanding the different storage options and variations.
 
 
 ## Configuration Variables
@@ -212,7 +212,7 @@ services:
 
 ### ZODB-PGJSONB variables
 
-[zodb-pgjsonb](https://bluedynamics.github.io/zodb-pgjsonb/) is a PostgreSQL based storage where ZODB pickles are converted to JSON and stored in JSONB columns in PostgreSQL.
+[zodb-pgjsonb](https://zodb-pgjsonb.cloudbrine.org/) is a PostgreSQL based storage where ZODB pickles are converted to JSON and stored in JSONB columns in PostgreSQL.
 
 The available variables are the following:
 
