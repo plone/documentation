@@ -124,6 +124,7 @@ linkcheck_ignore = [
     r"https://browsersl.ist/#",  # volto
     # fluke where Sphinx MyST linkify extension interprets this as a URL
     r"http://z3c.pt",
+    r"http://README.md",
 ]
 linkcheck_report_timeouts_as_broken = True
 linkcheck_retries = 1
