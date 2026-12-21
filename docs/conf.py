@@ -104,6 +104,7 @@ linkcheck_ignore = [
     # Ignore pages that are rate limited or otherwise blocked
     r"https://codesandbox.io/",  #volto
     r"https://docutils.sourceforge.io/",
+    r"https://ecma-international.org/",  # times out from GitHub runners
     r"https://flaviocopes.com",  # volto
     r"https://hosted.weblate.org/",
     r"https://medium.com",
@@ -112,6 +113,8 @@ linkcheck_ignore = [
     r"https://web.archive.org/",
     r"https://www.gnu.org",
     r"https://www.merriam-webster.com/",
+    r"https://www.dlr.de/",  # volto, times out from GitHub runners
+    r"https://www12.senado.leg.br/",  # times out from GitHub runners
     r"https://www.npmjs.com",  #volto
     # Bad TLS certificate
     r"https://pastanaga.io",  # See https://github.com/plone/volto/issues/8399
@@ -125,6 +128,8 @@ linkcheck_ignore = [
     # fluke where Sphinx MyST linkify extension interprets this as a URL
     r"http://z3c.pt",
     r"http://README.md",
+    # site no longer online, mentioned in the Volto release notes
+    r"http://www.comune.modena.it",
 ]
 linkcheck_report_timeouts_as_broken = True
 linkcheck_retries = 1
